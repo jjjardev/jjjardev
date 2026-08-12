@@ -30,7 +30,7 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 **What I've built:**
 
 - **FiliSenti** — Unified Tagalog-Hiligaynon sentiment model (0.8915 F1). Quantized to INT8 ONNX and deployed as a polished Flutter app. Runs entirely on-device.
-- **HoardCore** — Agent harness for retrieval and deep research. Zero-API, zero-embedding, fully local. Runs `[V]` provenance-tagged research loops.
+- **HoardCore** — Agent Toolkit for retrieval and deep research. Zero-API, zero-embedding, fully local. Runs `[V]` provenance-tagged research loops.
 - **HiliSenti v1** — First multi-domain sentiment dataset for Hiligaynon. 23,337 sentences, 93.5% accuracy, permanent DOI.
 - **TagaSenti** — Multi-domain Tagalog sentiment dataset with adversarial augmentation. 35,686  sentences, 0.849 F1.
 - **TalaKo** — Offline-first credit tracking app for sari-sari stores. Flutter, SQLite, Material 3.
@@ -94,7 +94,7 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 - Polished Material 3 app with text input, file upload, color-coded sentiment highlighting, and CSV/JSON export.
 - Full ML lifecycle demonstrated: dataset curation → model training → quantization → mobile deployment.
 
-### HoardCore — Agent Harness for Retrieval & Deep Research
+### HoardCore — Agent Toolkit for Retrieval & Deep Research
 [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/hoardcore)
 
 - Zero-API, zero-embedding, fully local retrieval engine for AI agents. Built in **12 hours**.
