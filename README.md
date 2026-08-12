@@ -153,7 +153,7 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 | **FiliSenti** | Model + App | 56,781 sentences | 0.8915 macro F1 | Public (HF + GitHub) |
 | **HoardCore** | Research Toolkit | 275 docs, 5,086 chunks | $0.0074 per deep research brief | Public (GitHub) |
 | **HiliSenti** | Dataset | 23,337 sentences | 93.5% accuracy | Public (HF, DOI) |
-| **TagaSenti** | Dataset | 28,766 sentences | 0.849 F1 | Public (HF) |
+| **TagaSenti** | Dataset | 35,686 sentences | 0.849 F1 | Public (HF) |
 | **TalaKo** | Mobile App | 49 MB APK | ~1,200 LOC | Public (GitHub) |
 
 All projects were built on zero budget — free Google Colab, free Google Drive, open-source models, and free LLM web UIs.
