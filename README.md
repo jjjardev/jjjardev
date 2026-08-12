@@ -2,7 +2,7 @@
 
 <!-- Header Banner - capsule-render animated gradient -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6c63ff,100:3a2e8a&height=220&section=header&text=Jessie%20James%20T.%20Jarder&fontSize=60&fontAlignY=35&animation=fadeIn&desc=NLP%20Engineer%20%7C%20Mobile%20ML%20%7C%20On-Device%20AI&descAlignY=55&descSize=20" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6c63ff,100:3a2e8a&height=220&section=header&text=Jessie%20James%20T.%20Jarder&fontSize=60&fontAlignY=35&animation=fadeIn&desc=NLP%20Engineer%20%7C%20On-Device%20AI%20%7C%20Agent%20Tooling&descAlignY=55&descSize=20" width="100%"/>
 </p>
 
 <h3 align="center">Connect with Me</h3>
@@ -25,17 +25,20 @@
 
 ## About Me
 
-I'm a BSIT graduate from Negros Occidental, Philippines, building language technology for low-resource Philippine languages and deploying state-of-the-art models to mobile devices with zero cloud dependency.
+I'm a BSIT graduate from Negros Occidental, Philippines, building language technology for low-resource Philippine languages and deploying production-grade AI to edge devices with zero cloud dependency. I design systems for agents, not just for humans.
 
 **What I've built:**
 
 - **FiliSenti** — Unified Tagalog-Hiligaynon sentiment model (0.8915 F1). Quantized to INT8 ONNX and deployed as a polished Flutter app. Runs entirely on-device.
+- **HoardCore** — Agent harness for retrieval and deep research. Zero-API, zero-embedding, fully local. Runs `[V]` provenance-tagged research loops.
 - **HiliSenti v1** — First multi-domain sentiment dataset for Hiligaynon. 23,337 sentences, 93.5% accuracy, permanent DOI.
-- **TagaSenti** — Multi-domain Tagalog sentiment dataset with adversarial augmentation. 28,766 sentences, 0.849 F1.
+- **TagaSenti** — Multi-domain Tagalog sentiment dataset with adversarial augmentation. 35,686  sentences, 0.849 F1.
 - **TalaKo** — Offline-first credit tracking app for sari-sari stores. Flutter, SQLite, Material 3.
 - **CPSU Server** — Deployed a full production Linux server for my school: LAMP stack, DNS, LXQt desktop, student records integration.
 
-**My methodology:** Full ML lifecycle — data curation → model training → quantization → mobile deployment — executed entirely on free resources.
+**My methodology:** Full ML lifecycle — data curation → model training → quantization → mobile deployment → agent tooling — executed entirely on free resources.
+
+**Current focus:** Building the default open-source infrastructure for Filipino NLP — datasets, edge models, benchmarks, and agent tooling that compound into citable, grantable assets.
 
 ---
 
@@ -61,6 +64,11 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 
+### Agent Tooling & Retrieval
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![FTS5](https://img.shields.io/badge/FTS5-000000?style=for-the-badge&logo=sqlite&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
+
 ### Systems & Infrastructure
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Ubuntu Server](https://img.shields.io/badge/Ubuntu%20Server-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
@@ -70,7 +78,6 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
 ### AI & Edge
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
 ![Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
 
 ---
@@ -87,16 +94,14 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 - Polished Material 3 app with text input, file upload, color-coded sentiment highlighting, and CSV/JSON export.
 - Full ML lifecycle demonstrated: dataset curation → model training → quantization → mobile deployment.
 
-### TalaKo — Offline-First Credit Tracking for Sari-Sari Stores
-[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/talako)
-[![APK](https://img.shields.io/badge/📱-Download%20APK-brightgreen)](https://github.com/jjjardev/talako/releases)
+### HoardCore — Agent Harness for Retrieval & Deep Research
+[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/hoardcore)
 
-- Production-grade offline-first Android app for sari-sari store owners to track customer credits and price references.
-- Complete SQLite database schema with customers, items, and credits tables.
-- Features: customer management, credit tracking with partial payments, overdue detection (14-day), searchable price catalog, backup/restore (JSON + raw DB).
-- Built with Flutter and Material 3 UI; ~1,200 lines of Dart code.
-- Supports adjacent use cases: tricycle operators, rice retailers, water refilling stations, 5-6 lenders, paluwagan organizers.
-- Motivated by personal experience managing a family sari-sari store with inconsistent notebook tracking.
+- Zero-API, zero-embedding, fully local retrieval engine for AI agents. Built in **12 hours**.
+- Hybrid retrieval: FTS5 (BM25-style) + lexical hashing (FNV-1a) → RRF fusion.
+- Provenance-tagged output: `[V]` (verified), `[E]` (external), `[H]` (hypothesis) — every claim is traceable.
+- `DISCOVER → INGEST → RECALL → EMIT` research loop. Runs deep research briefs at cheaply.
+- Single-file Python, zero dependencies, designed to be driven by AI agents.
 
 ### HiliSenti v1 — First Sentiment Dataset for Hiligaynon
 [![HF Dataset](https://img.shields.io/badge/🤗%20Dataset-HiliSenti--v1-yellow)](https://huggingface.co/datasets/jjjardev/hilisenti-v1)
@@ -113,11 +118,22 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 [![HF Dataset](https://img.shields.io/badge/🤗%20Dataset-TagaSenti-yellow)](https://huggingface.co/datasets/jjjardev/tagasenti)
 [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/tagasenti)
 
-- 28,766-sentence multi-domain Tagalog sentiment dataset (e-commerce, news, social media).
+- 35,686 -sentence multi-domain Tagalog sentiment dataset (e-commerce, news, social media).
 - Targeted adversarial augmentation strategy: 3,766 rows across 8 failure categories based on a 100-sentence adversarial benchmark.
 - XLM-RoBERTa-large fine-tuned: **0.849 test F1, 92% benchmark accuracy**.
 - Zero-shot transfer to Hiligaynon at **0.591 F1** — confirmed cross-lingual transfer within the Philippine language family.
 - Entire pipeline executed in **6 days** on free Google Colab (Tesla T4) and free 15GB Google Drive.
+
+### TalaKo — Offline-First Credit Tracking for Sari-Sari Stores
+[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/talako)
+[![APK](https://img.shields.io/badge/📱-Download%20APK-brightgreen)](https://github.com/jjjardev/talako/releases)
+
+- Production-grade offline-first Android app for sari-sari store owners to track customer credits and price references.
+- Complete SQLite database schema with customers, items, and credits tables.
+- Features: customer management, credit tracking with partial payments, overdue detection (14-day), searchable price catalog, backup/restore (JSON + raw DB).
+- Built with Flutter and Material 3 UI; ~1,200 lines of Dart code.
+- Supports adjacent use cases: tricycle operators, rice retailers, water refilling stations, 5-6 lenders, paluwagan organizers.
+- Motivated by personal experience managing a family sari-sari store with inconsistent notebook tracking.
 
 ### CPSU Linux Server Infrastructure
 *2025 | Ubuntu Server · Apache · PHP · MySQL · DNS · LXQt*
@@ -135,6 +151,7 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 | Project | Type | Scale | Key Metric | Status |
 |---------|------|-------|------------|--------|
 | **FiliSenti** | Model + App | 56,781 sentences | 0.8915 macro F1 | Public (HF + GitHub) |
+| **HoardCore** | Research Toolkit | 275 docs, 5,086 chunks | $0.0074 per deep research brief | Public (GitHub) |
 | **HiliSenti** | Dataset | 23,337 sentences | 93.5% accuracy | Public (HF, DOI) |
 | **TagaSenti** | Dataset | 28,766 sentences | 0.849 F1 | Public (HF) |
 | **TalaKo** | Mobile App | 49 MB APK | ~1,200 LOC | Public (GitHub) |
