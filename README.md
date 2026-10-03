@@ -34,6 +34,7 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 - **HiliSenti v1** — First multi-domain sentiment dataset for Hiligaynon. 23,337 sentences, 93.5% accuracy, permanent DOI.
 - **TagaSenti** — Multi-domain Tagalog sentiment dataset with adversarial augmentation. 35,686  sentences, 0.849 F1.
 - **TalaKo** — Offline-first credit tracking app for sari-sari stores. Flutter, SQLite, Material 3.
+- **Review Pulso** — Self-hosted n8n pipeline that turns a CSV of Filipino reviews into a one-page A4 sentiment PDF. Four containers, zero credentials, no cloud.
 - **CPSU Server** — Deployed a full production Linux server for my school: LAMP stack, DNS, LXQt desktop, student records integration.
 
 **My methodology:** Full ML lifecycle — data curation → model training → quantization → mobile deployment → agent tooling — executed entirely on free resources.
@@ -80,6 +81,13 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 ### AI & Edge
 ![Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
 
+### Orchestration & Automation
+![n8n](https://img.shields.io/badge/n8n-EA4B89?style=for-the-badge&logo=n8n&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Gotenberg](https://img.shields.io/badge/Gotenberg-DA5B0B?style=for-the-badge)
+![nginx](https://img.shields.io/badge/nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+
 ---
 
 ## Featured Projects
@@ -124,6 +132,16 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 - Zero-shot transfer to Hiligaynon at **0.591 F1** — confirmed cross-lingual transfer within the Philippine language family.
 - Entire pipeline executed in **6 days** on free Google Colab (Tesla T4) and free 15GB Google Drive.
 
+### Review Pulso — Self-Hosted n8n Sentiment Pipeline
+[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/pulso_n8n)
+
+- Turns a CSV of Filipino business reviews into a one-page A4 sentiment report: local **INT8 ONNX** model scores every review, a rules engine derives insights, four containers render and deliver the PDF.
+- **Zero credentials** — no API key, no cloud, no per-review cost. n8n + FastAPI + ONNX Runtime + Gotenberg + nginx.
+- n8n is **pinned to 2.40.7**; three version-sensitive behaviours are asserted by tests so an image bump cannot break them silently.
+- **271 test assertions** across 8 suites, run in CI on every push against a clean Ubuntu runner.
+- **2,600-line build journal** recording ~60 defects with their causes — including the ones I introduced, not only inherited ones.
+- Full pipeline from specification to deployed artifact in **one afternoon (17:54–22:19)**.
+
 ### TalaKo — Offline-First Credit Tracking for Sari-Sari Stores
 [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/talako)
 [![APK](https://img.shields.io/badge/📱-Download%20APK-brightgreen)](https://github.com/jjjardev/talako/releases)
@@ -155,6 +173,7 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 | **HiliSenti** | Dataset | 23,337 sentences | 93.5% accuracy | Public (HF, DOI) |
 | **TagaSenti** | Dataset | 35,686 sentences | 0.849 F1 | Public (HF) |
 | **TalaKo** | Mobile App | 49 MB APK | ~1,200 LOC | Public (GitHub) |
+| **Review Pulso** | Pipeline | 4 containers, 11 nodes | 0 credentials · 271 assertions | Public (GitHub) |
 
 All projects were built on zero budget — free Google Colab, free Google Drive, open-source models, and free LLM web UIs.
 
@@ -166,6 +185,16 @@ All projects were built on zero budget — free Google Colab, free Google Drive,
 - **LinkedIn:** [Jessie James Jarder](https://linkedin.com/in/jessie-james-jarder-2661b83b7)
 - **Hugging Face:** [jjjardev](https://huggingface.co/jjjardev)
 - **GitHub:** You're already here
+
+---
+
+## Reproducing my work
+
+A note on method, since "built it fast" is easy to claim and hard to evidence.
+
+**Review Pulso** is the clearest example. The repository carries a **2,600-line build journal** documenting roughly 60 defects with their causes, the measurements behind every performance claim, and the three architectures that were built and then abandoned. Several entries record mistakes I introduced — a misconfigured tokenizer that produced a fake benchmark, a "verified" assertion count that was actually invented, an image tag that floated.
+
+I kept them because a journal that only records successes is marketing, not engineering. The claim I would defend is narrower and more useful: **the numbers in that repo can be re-derived from a test run, and the ones that turned out to be wrong are written down as wrong.**
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6c63ff,100:3a2e8a&height=100&section=footer"/>
