@@ -25,14 +25,14 @@
 
 ## About Me
 
-I'm a BSIT graduate from Negros Occidental, Philippines, building language technology for low-resource Philippine languages and deploying production-grade AI to edge devices with zero cloud dependency. I design systems for agents, not just for humans.
+I'm a **Best in Programmer** BSIT graduate from Negros Occidental, Philippines (1 of 3 among 140 graduates), building language technology for low-resource Philippine languages and deploying production-grade AI to edge devices with zero cloud dependency. I design systems for agents, not just for humans.
 
 **What I've built:**
 
 - **FiliSenti** — Unified Tagalog-Hiligaynon sentiment model (0.8915 F1). Quantized to INT8 ONNX and deployed as a polished Flutter app. Runs entirely on-device.
 - **HoardCore** — Agent Toolkit for retrieval and deep research. Zero-API, zero-embedding, fully local. Runs `[V]` provenance-tagged research loops.
 - **HiliSenti v1** — First multi-domain sentiment dataset for Hiligaynon. 23,337 sentences, 93.5% accuracy, permanent DOI.
-- **TagaSenti** — Multi-domain Tagalog sentiment dataset with adversarial augmentation. 35,686  sentences, 0.849 F1.
+- **TagaSenti** — Multi-domain Tagalog sentiment dataset and model, with adversarial augmentation. 35,686 sentences, 0.848 macro F1.
 - **TalaKo** — Offline-first credit tracking app for sari-sari stores. Flutter, SQLite, Material 3.
 - **Review Pulso** — Self-hosted n8n pipeline that turns a CSV of Filipino reviews into a one-page A4 sentiment PDF. Four containers, zero credentials, no cloud.
 - **CPSU Server** — Deployed a full production Linux server for my school: LAMP stack, DNS, LXQt desktop, student records integration.
@@ -40,6 +40,17 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 **My methodology:** Full ML lifecycle — data curation → model training → quantization → mobile deployment → agent tooling — executed entirely on free resources.
 
 **Current focus:** Building the default open-source infrastructure for Filipino NLP — datasets, edge models, benchmarks, and agent tooling that compound into citable, grantable assets.
+
+---
+
+## Education
+
+**Central Philippines State University — Hinigaran Campus**
+Negros Occidental, Philippines
+Bachelor of Science in Information Technology · 2021 – 2026
+
+- **Best in Programmer** — 1 of 3 among 140 BSIT graduates
+- **Best in On-the-Job Training** — sole recipient, for the production server deployment
 
 ---
 
@@ -127,9 +138,10 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/tagasenti)
 
 - 35,686 -sentence multi-domain Tagalog sentiment dataset (e-commerce, news, social media).
-- Targeted adversarial augmentation strategy: 3,766 rows across 8 failure categories based on a 100-sentence adversarial benchmark.
-- XLM-RoBERTa-large fine-tuned: **0.849 test F1, 92% benchmark accuracy**.
-- Zero-shot transfer to Hiligaynon at **0.591 F1** — confirmed cross-lingual transfer within the Philippine language family.
+- Targeted adversarial augmentation strategy: 1,399 selective rows across 4 categories in the final release, chosen from a 100-sentence adversarial benchmark.
+- XLM-RoBERTa-large fine-tuned, **v6 release: 0.848 macro-F1 / 84.8% accuracy** on the held-out Tagalog test set — the checkpoint published on Hugging Face.
+- *Version note:* an earlier version (v4) reached **0.866 at peak**, but those weights were pruned during training and are not published. v6 is the dataset-aligned release and the one available for download.
+- Zero-shot transfer to Hiligaynon at **0.586 macro-F1** — confirmed cross-lingual transfer within the Philippine language family.
 - Entire pipeline executed in **6 days** on free Google Colab (Tesla T4) and free 15GB Google Drive.
 
 ### Review Pulso — Self-Hosted n8n Sentiment Pipeline
@@ -171,7 +183,7 @@ I'm a BSIT graduate from Negros Occidental, Philippines, building language techn
 | **FiliSenti** | Model + App | 56,781 sentences | 0.8915 macro F1 | Public (HF + GitHub) |
 | **HoardCore** | Research Toolkit | 275 docs, 5,086 chunks | $0.0074 per deep research brief | Public (GitHub) |
 | **HiliSenti** | Dataset | 23,337 sentences | 93.5% accuracy | Public (HF, DOI) |
-| **TagaSenti** | Dataset | 35,686 sentences | 0.849 F1 | Public (HF) |
+| **TagaSenti** | Dataset + Model | 35,686 sentences | 0.848 macro F1 | Public (HF) |
 | **TalaKo** | Mobile App | 49 MB APK | ~1,200 LOC | Public (GitHub) |
 | **Review Pulso** | Pipeline | 4 containers, 11 nodes | 0 credentials · 271 assertions | Public (GitHub) |
 
