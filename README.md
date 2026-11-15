@@ -25,7 +25,7 @@
 
 ## About Me
 
-I'm a **Best in Programmer** BSIT graduate from Negros Occidental, Philippines (1 of 3 among 140 graduates), building language technology for low-resource Philippine languages and deploying production-grade AI to edge devices with zero cloud dependency. I design systems for agents, not just for humans.
+I'm a BSIT graduate from Negros Occidental, Philippines (1 of 3 among 140 graduates), building language technology for low-resource Philippine languages and deploying production-grade AI to edge devices with zero cloud dependency. I design systems for agents, not just for humans.
 
 **What I've built:**
 
