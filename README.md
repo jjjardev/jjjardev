@@ -1,215 +1,156 @@
----
-
-<!-- Header Banner - capsule-render animated gradient -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6c63ff,100:3a2e8a&height=220&section=header&text=Jessie%20James%20T.%20Jarder&fontSize=60&fontAlignY=35&animation=fadeIn&desc=NLP%20Engineer%20%7C%20On-Device%20AI%20%7C%20Agent%20Tooling&descAlignY=55&descSize=20" width="100%"/>
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&color=8b5cf6&center=true&vCenter=true&width=700&pause=1200&lines=Filipino+NLP+datasets+and+models;On-device+inference+after+setup;Agent+research+memory" alt="Typing animation: Filipino NLP datasets and models, on-device inference after setup, agent research memory" />
 </p>
 
-<h3 align="center">Connect with Me</h3>
-<p align="center">
-  <a href="https://github.com/jjjardev" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="https://huggingface.co/jjjardev" target="_blank">
-    <img src="https://img.shields.io/badge/%20Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face" />
-  </a>
-  <a href="https://linkedin.com/in/jessie-james-jarder-2661b83b7" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="mailto:jj.jarder.dev@gmail.com" target="_blank">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</p>
-
----
+<h1 align="center">Jessie James T. Jarder</h1>
+<p align="center">ML Builder &middot; Filipino NLP &middot; on-device AI &middot; agent tooling</p>
 
 ## About Me
 
-I'm a BSIT graduate from Negros Occidental, Philippines (1 of 3 among 140 graduates), building language technology for low-resource Philippine languages and deploying production-grade AI to edge devices with zero cloud dependency. I design systems for agents, not just for humans.
+I build Filipino sentiment datasets and models that run on a phone after the model file is placed. I curated HiliSenti and TagaSenti, fine-tuned XLM-RoBERTa-large, quantized it to INT8 ONNX, and shipped it in Flutter.
 
-**What I've built:**
+BSIT, Central Philippines State University, Hinigaran &middot; Best in Programmer (1 of 3 among 140 BSIT graduates) &middot; Best in On-the-Job Training (sole recipient), Negros Occidental, Philippines.
 
-- **FiliSenti** — Unified Tagalog-Hiligaynon sentiment model (0.8915 F1). Quantized to INT8 ONNX and deployed as a polished Flutter app. Runs entirely on-device.
-- **HoardCore** — Agent Toolkit for retrieval and deep research. Zero-API, zero-embedding, fully local. Runs `[V]` provenance-tagged research loops.
-- **HiliSenti v1** — First multi-domain sentiment dataset for Hiligaynon. 23,337 sentences, 93.5% accuracy, permanent DOI.
-- **TagaSenti** — Multi-domain Tagalog sentiment dataset and model, with adversarial augmentation. 35,686 sentences, 0.848 macro F1.
-- **TalaKo** — Offline-first credit tracking app for sari-sari stores. Flutter, SQLite, Material 3.
-- **Review Pulso** — Self-hosted n8n pipeline that turns a CSV of Filipino reviews into a one-page A4 sentiment PDF. Four containers, zero credentials, no cloud.
-- **CPSU Server** — Deployed a full production Linux server for my school: LAMP stack, DNS, LXQt desktop, student records integration.
+**56,781 training sentences** &middot; **0.8915 test macro-F1** &middot; **537 MB INT8 ONNX, sideloaded** &middot; **DOI 10.57967/hf/8737 &middot; 10.57967/hf/9620**
 
-**My methodology:** Full ML lifecycle — data curation → model training → quantization → mobile deployment → agent tooling — executed entirely on free resources.
+[Email](mailto:jj.jarder.dev@gmail.com) &middot; [GitHub](https://github.com/jjjardev) &middot; [Hugging Face](https://huggingface.co/jjjardev)
 
-**Current focus:** Building the default open-source infrastructure for Filipino NLP — datasets, edge models, benchmarks, and agent tooling that compound into citable, grantable assets.
+## Projects
 
----
+### FiliSenti: Filipino NLP suite
 
-## Education
+One sentiment model for Tagalog and Hiligaynon, trained on the two datasets below. Inference runs on the phone after the model file is placed on it.
 
-**Central Philippines State University — Hinigaran Campus**
-Negros Occidental, Philippines
-Bachelor of Science in Information Technology · 2021 – 2026
+- 0.8915 test macro-F1 on the combined test set (Hiligaynon 0.917, Tagalog 0.881), from XLM-RoBERTa-large at 355M parameters.
+- 56,781 training sentences: 35,686 Tagalog plus 21,095 Hiligaynon train/val.
+- Tokenizer ported to pure-Dart Unigram SentencePiece (Viterbi), because the Dart package did not fit XLM-RoBERTa's format.
 
-- **Best in Programmer** — 1 of 3 among 140 BSIT graduates
-- **Best in On-the-Job Training** — sole recipient, for the production server deployment
+**Decision:** sideloaded a single-file 537 MB INT8 ONNX instead of bundling it in the 80 MB APK, because at this size it exceeds the 150 MB Play limit and ONNX Runtime runs it with no server.
 
----
+[Hugging Face model](https://huggingface.co/jjjardev/filisenti) &middot; [GitHub repository](https://github.com/jjjardev/filisenti)
+Code Apache-2.0, weights CC BY-NC-SA 4.0.
 
-## Tech Stack
+### HiliSenti v1: dataset, suite input 01
 
-### Languages & Frameworks
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+The first large-scale multi-domain sentiment dataset for Hiligaynon, a language spoken by over 10 million people. 23,337 sentences with natural Tagalog and English code-switching, hybrid human–AI annotation. The 93.5% baseline is first reported. There was nothing to beat yet.
 
-### Mobile & Deployment
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![ONNX](https://img.shields.io/badge/ONNX-005CED?style=for-the-badge&logo=onnx&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+- 93.5% test accuracy, 0.9336 test macro-F1 on the held-out test set.
 
-### Machine Learning & Data
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![Transformers](https://img.shields.io/badge/Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+[Dataset](https://huggingface.co/datasets/jjjardev/hilisenti-v1) &middot; [DOI 10.57967/hf/8737](https://doi.org/10.57967/hf/8737) &middot; [Model DOI 10.57967/hf/9302](https://doi.org/10.57967/hf/9302)
 
-### Agent Tooling & Retrieval
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![FTS5](https://img.shields.io/badge/FTS5-000000?style=for-the-badge&logo=sqlite&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
+### TagaSenti: dataset and model, suite input 02
 
-### Systems & Infrastructure
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Ubuntu Server](https://img.shields.io/badge/Ubuntu%20Server-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Apache](https://img.shields.io/badge/Apache-D22128?style=for-the-badge&logo=apache&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+The same recipe on Tagalog and Taglish: 35,686 rows at v6, including roughly 10k targeted adversarial rows over four generations for sarcasm, negation, and idiom. Zero-shot on Hiligaynon: 0.586.
 
-### AI & Edge
-![Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+- 0.848 test macro-F1 (v6, shipped).
 
-### Orchestration & Automation
-![n8n](https://img.shields.io/badge/n8n-EA4B89?style=for-the-badge&logo=n8n&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Gotenberg](https://img.shields.io/badge/Gotenberg-DA5B0B?style=for-the-badge)
-![nginx](https://img.shields.io/badge/nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+**Decision:** shipped the dataset-aligned v6 over the higher v4 (0.866), because the v4 weights were pruned during training and never published. Reproducible beat 1.8 points.
 
----
+[Dataset](https://huggingface.co/datasets/jjjardev/tagasenti) &middot; [DOI 10.57967/hf/9620](https://doi.org/10.57967/hf/9620) &middot; [Model](https://huggingface.co/jjjardev/tagasenti_model)
 
-## Featured Projects
+> **Benchmark: 13 models, 6 scoring sets.** Three-class means: FiliSenti 0.7572, HiliSenti model 0.7024, TagaSenti model 0.6873; best outsider 0.6206. Caveat, stated in the repo: the TagaSenti and Hiligaynon sets are in my training data and the FiliSenti–TagaSenti overlap was not row-checked; without TagaSenti the mean is 0.7221 vs 0.7138. Binary neutral-free scores are a different metric and are not ranked against these. [Read the run (CSV and notebook)](https://github.com/jjjardev/filisenti-benchmark)
+>
+> Downstream: [Review Pulso](https://github.com/jjjardev/pulso_n8n) runs the TagaSenti INT8 model in a self-hosted n8n pipeline: Filipino review CSV in, one-page A4 PDF out, no API keys.
 
-### FiliSenti — Unified Filipino Sentiment Model & Mobile App
-[![HF Model](https://img.shields.io/badge/🤗%20Model-FiliSenti-yellow)](https://huggingface.co/jjjardev/filisenti)
-[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/filisenti)
+### Monofile: single-file apps on Android
 
-- Unified Tagalog-Hiligaynon sentiment model achieving **0.8915 macro F1** — the highest published score for 3-class Filipino sentiment.
-- 355M-parameter XLM-RoBERTa-large quantized to **INT8 ONNX** (537 MB) and deployed in a **Flutter Android app** with on-device inference.
-- Ported XLM-RoBERTa's SentencePiece tokenizer to pure Dart — solved a critical deployment barrier for mobile NLP.
-- Polished Material 3 app with text input, file upload, color-coded sentiment highlighting, and CSV/JSON export.
-- Full ML lifecycle demonstrated: dataset curation → model training → quantization → mobile deployment.
+An Android app that runs single-file apps written by any AI (.html, .py, or one hybrid file), completely offline, each with its own private SQLite database. Share or paste a file in, approve what it asks for, and it runs. No account, no telemetry, no servers. Built under [the method below](#the-artifact-method-tam).
 
-### HoardCore — Agent Toolkit for Retrieval & Deep Research
-[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/hoardcore)
+- HTML runs in its own WebView sandbox. Python runs in Pyodide 314.0.8, standard library only, no sockets.
+- A file reaches its private database only through a token-checked bridge, parameterized SQL only. Network hosts are declared in its manifest and approved by you before it runs.
+- Upgrades snapshot the database, dry-run migrations on a copy, then apply, with one-tap rollback.
 
-- Zero-API, zero-embedding, fully local retrieval engine for AI agents. Built in **12 hours**.
-- Hybrid retrieval: FTS5 (BM25-style) + lexical hashing (FNV-1a) → RRF fusion.
-- Provenance-tagged output: `[V]` (verified), `[E]` (external), `[H]` (hypothesis) — every claim is traceable.
-- `DISCOVER → INGEST → RECALL → EMIT` research loop. Runs deep research briefs at cheaply.
-- Single-file Python, zero dependencies, designed to be driven by AI agents.
-
-### HiliSenti v1 — First Sentiment Dataset for Hiligaynon
-[![HF Dataset](https://img.shields.io/badge/🤗%20Dataset-HiliSenti--v1-yellow)](https://huggingface.co/datasets/jjjardev/hilisenti-v1)
-[![DOI](https://img.shields.io/badge/DOI-10.57967%2Fhf%2F8737-blue)](https://doi.org/10.57967/hf/8737)
-
-- First publicly available multi-domain sentiment dataset for Hiligaynon (10M+ speakers).
-- 23,337 sentences across news, social media, cross-lingual translations, and synthetic edge cases.
-- XLM-RoBERTa-large fine-tuned: **93.5% accuracy, 93.4% macro F1**.
-- Built on free Google Colab (Tesla T4) and free 15GB Google Drive.
-- Within 48 hours of release: 40+ downloads, 14,600+ combined Reddit views, 141 upvotes (97%+ ratio), unsolicited commercial interest.
-- arXiv paper in preparation.
-
-### TagaSenti — Multi-Domain Tagalog Sentiment Model
-[![HF Dataset](https://img.shields.io/badge/🤗%20Dataset-TagaSenti-yellow)](https://huggingface.co/datasets/jjjardev/tagasenti)
-[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/tagasenti)
-
-- 35,686 -sentence multi-domain Tagalog sentiment dataset (e-commerce, news, social media).
-- Targeted adversarial augmentation strategy: 1,399 selective rows across 4 categories in the final release, chosen from a 100-sentence adversarial benchmark.
-- XLM-RoBERTa-large fine-tuned, **v6 release: 0.848 macro-F1 / 84.8% accuracy** on the held-out Tagalog test set — the checkpoint published on Hugging Face.
-- *Version note:* an earlier version (v4) reached **0.866 at peak**, but those weights were pruned during training and are not published. v6 is the dataset-aligned release and the one available for download.
-- Zero-shot transfer to Hiligaynon at **0.586 macro-F1** — confirmed cross-lingual transfer within the Philippine language family.
-- Entire pipeline executed in **6 days** on free Google Colab (Tesla T4) and free 15GB Google Drive.
-
-### Review Pulso — Self-Hosted n8n Sentiment Pipeline
-[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/pulso_n8n)
-
-- Turns a CSV of Filipino business reviews into a one-page A4 sentiment report: local **INT8 ONNX** model scores every review, a rules engine derives insights, four containers render and deliver the PDF.
-- **Zero credentials** — no API key, no cloud, no per-review cost. n8n + FastAPI + ONNX Runtime + Gotenberg + nginx.
-- n8n is **pinned to 2.40.7**; three version-sensitive behaviours are asserted by tests so an image bump cannot break them silently.
-- **271 test assertions** across 8 suites, run in CI on every push against a clean Ubuntu runner.
-- **2,600-line build journal** recording ~60 defects with their causes — including the ones I introduced, not only inherited ones.
-- Full pipeline from specification to deployed artifact in **one afternoon (17:54–22:19)**.
-
-### TalaKo — Offline-First Credit Tracking for Sari-Sari Stores
-[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat&logo=github)](https://github.com/jjjardev/talako)
-[![APK](https://img.shields.io/badge/📱-Download%20APK-brightgreen)](https://github.com/jjjardev/talako/releases)
-
-- Production-grade offline-first Android app for sari-sari store owners to track customer credits and price references.
-- Complete SQLite database schema with customers, items, and credits tables.
-- Features: customer management, credit tracking with partial payments, overdue detection (14-day), searchable price catalog, backup/restore (JSON + raw DB).
-- Built with Flutter and Material 3 UI; ~1,200 lines of Dart code.
-- Supports adjacent use cases: tricycle operators, rice retailers, water refilling stations, 5-6 lenders, paluwagan organizers.
-- Motivated by personal experience managing a family sari-sari store with inconsistent notebook tracking.
-
-### CPSU Linux Server Infrastructure
-*2025 | Ubuntu Server · Apache · PHP · MySQL · DNS · LXQt*
-
-- Designed and deployed a full production Linux server for Central Philippines State University — Hinigaran Campus.
-- LAMP stack (Apache, PHP, MySQL), custom internal DNS, and LXQt desktop environment selected for low resource usage and GUI familiarity for non-technical staff.
-- Configured remote FTP access enabling 5+ teaching staff to update web content without physical server visits.
-- Coordinated deployment and environment compatibility for a third-party Transcript of Records system integrated into the admin dashboard.
-- Awarded Best in On-the-Job Training for this work.
-
----
-
-## Research Impact
-
-| Project | Type | Scale | Key Metric | Status |
-|---------|------|-------|------------|--------|
-| **FiliSenti** | Model + App | 56,781 sentences | 0.8915 macro F1 | Public (HF + GitHub) |
-| **HoardCore** | Research Toolkit | 275 docs, 5,086 chunks | $0.0074 per deep research brief | Public (GitHub) |
-| **HiliSenti** | Dataset | 23,337 sentences | 93.5% accuracy | Public (HF, DOI) |
-| **TagaSenti** | Dataset + Model | 35,686 sentences | 0.848 macro F1 | Public (HF) |
-| **TalaKo** | Mobile App | 49 MB APK | ~1,200 LOC | Public (GitHub) |
-| **Review Pulso** | Pipeline | 4 containers, 11 nodes | 0 credentials · 271 assertions | Public (GitHub) |
-
-All projects were built on zero budget — free Google Colab, free Google Drive, open-source models, and free LLM web UIs.
-
----
-
-## Let's Connect
-
-- **Email:** jj.jarder.dev@gmail.com
-- **LinkedIn:** [Jessie James Jarder](https://linkedin.com/in/jessie-james-jarder-2661b83b7)
-- **Hugging Face:** [jjjardev](https://huggingface.co/jjjardev)
-- **GitHub:** You're already here
-
----
-
-## Reproducing my work
-
-A note on method, since "built it fast" is easy to claim and hard to evidence.
-
-**Review Pulso** is the clearest example. The repository carries a **2,600-line build journal** documenting roughly 60 defects with their causes, the measurements behind every performance claim, and the three architectures that were built and then abandoned. Several entries record mistakes I introduced — a misconfigured tokenizer that produced a fake benchmark, a "verified" assertion count that was actually invented, an image tag that floated.
-
-I kept them because a journal that only records successes is marketing, not engineering. The claim I would defend is narrower and more useful: **the numbers in that repo can be re-derived from a test run, and the ones that turned out to be wrong are written down as wrong.**
+**Decision:** I kept downloaded native/dex code out. The runtime is bundled and hash-verified, so a shared file stays a file until you approve it. Example apps live in a separate [depository](https://github.com/jjjardev/monofile-apps). Nothing is bundled in the APK.
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6c63ff,100:3a2e8a&height=100&section=footer"/>
+  <img src="https://raw.githubusercontent.com/jjjardev/Monofile/main/docs/screenshots/library.png" alt="Monofile library screen with installed single-file apps, captured on a real device" width="320" />
 </p>
 
----
+Signed sideloads v1.0.0 to v1.5.0, verified on a TECNO KL6 (Android 14). Not on Play yet: name clearance, closed testing, and one-time Pro billing are still pending.
+
+[GitHub repository](https://github.com/jjjardev/Monofile) &middot; [Download APK](https://github.com/jjjardev/Monofile/releases)
+Android API 26+ &middot; Flutter and Pyodide &middot; Apache-2.0
+
+<p align="center"><img src="https://raw.githubusercontent.com/jjjardev/the-artifact-method/main/assets/logo-reversed.svg" alt="The Artifact Method logo" width="160"></p>
+
+### The Artifact Method (TAM)
+
+You answer forced-choice questions and freeze a spec. An agent builds between gates; you decide at each gate. The human owns intent, the contract, what happens next, and every checkpoint. The agent does the implementation, audits, and device testing.
+
+- Stage 0/1 is built in: forced-choice rounds with a visible completeness meter, ending in a frozen spec/spec.md, decisions.md, and open-questions.md. No build starts from a draft. (This absorbed the earlier artifact-spec skill, archived 2026-12-06.)
+- Gates check receipts, not opinions: analyzer and tests, correctness then design audits, a pre-push sweep, and real-device runs. The first artifact never ships.
+- Run only the tier you need. Tier 1 is the frozen spec in one sitting; Tier 4 is shipped, device-verified evidence.
+- Proof, scoped honestly: Monofile was taken from frozen spec to signed v1.0.0 under TAM. Same author. It is a separate-project case study, with no independent metered study yet.
+
+**Decision:** I moved the decisions before the code and the verification to checkpoints with receipts, because silent assumptions are the expensive failures: twenty questions at hour zero beat a confident wrong guess executed at hour six.
+
+[GitHub repository](https://github.com/jjjardev/the-artifact-method) &middot; [Monofile case study](https://github.com/jjjardev/the-artifact-method/blob/main/docs/case-study-monofile.md) &middot; [skills.sh listing](https://www.skills.sh/jjjardev/the-artifact-method)
+Android driver-tested &middot; web driver-level &middot; iOS untested &middot; MIT skill
+
+### HoardCore: research memory for agents
+
+HoardCore is not an agent harness. It hosts no LLM and manages no context. Your agent reads skill.md and calls the CLI: pages and local files go into a SQLite vault, and retrieval fuses FTS5 with dense ONNX vectors by RRF (k=60).
+
+- One research command is one DISCOVER, INGEST, RECALL, EMIT pass. skill.md loops it: 3, 6, or 10 passes.
+- Only [V#N] citations are machine-audited: verbatim in the cited source. [E] and [H] are labels, not verification.
+- Four plugin groups (parsers, fetchers, providers, chunkers) plus an event bus. If the dense model is unavailable, retrieval falls back to sparse hashing; an FTS fast path can skip the vector scan when keywords fill the results.
+
+**Decision:** embeddings run through fastembed on ONNX Runtime (default model BAAI/bge-small-en-v1.5), not PyTorch, so retrieval runs on CPU with no GPU.
+
+[GitHub repository](https://github.com/jjjardev/HoardCore) &middot; [skill.md: the agent manual](https://github.com/jjjardev/HoardCore/blob/main/skill.md)
+Append-only versioned SQLite vault &middot; Python 3.11+ &middot; MIT &middot; v0.18.1
+
+### TalaKo: offline credit book for sari-sari stores
+
+An offline Android app for sari-sari stores, replacing the paper credit notebook. Mine was inconsistent enough to lose track. The packaged APK asks for no INTERNET permission.
+
+- Credit Book: partial payments (overpayment rejected), overdue flags at 7+ and 14+ days, Undo after save and payment.
+- Shelf is macro only: no counting, ever. Tap cycles Well Stocked, Running Low, Out of Stock; the shopping list builds itself from Low and Out.
+
+**Decision:** money is integer centavos in on-device SQLite (schema v8), so totals are exact. Backups are plain files you control: JSON with checksum, or the raw database.
+
+v2.17.1 &middot; 84 tests &middot; schema v8
+
+[Download APK](https://github.com/jjjardev/talako/releases/tag/v2.17.1) &middot; [GitHub repository](https://github.com/jjjardev/talako)
+
+### CPSU Linux Server (2025)
+
+In 2025 I deployed a production Ubuntu Server for Central Philippines State University, Hinigaran Campus (Apache, PHP, MySQL, internal DNS). I chose LXQt for low resource use and a GUI non-technical staff already knew. Five or more teaching staff update web content by remote FTP; I coordinated deployment of the third-party Transcript of Records system into the admin dashboard.
+
+*Production deployment. No public repository.*
+
+## Skills
+
+- **Filipino NLP:** datasets and benchmark above. INT8 ONNX shipped in the FiliSenti app; models trained on free Colab (Tesla T4).
+- **On-device Android:** Flutter apps with on-device ONNX inference and a pure-Dart tokenizer. Monofile adds Pyodide workers, per-app WebView sandboxes, and snapshot rollback.
+- **Spec and agents:** HoardCore with FTS5 and dense ONNX (RRF k=60) and [V#N] audit. TAM: frozen spec to signed Monofile v1.0.0, author-run case study.
+- **Production Linux:** the CPSU server above: Ubuntu, LAMP, internal DNS, LXQt, with five or more staff on remote FTP.
+
+## Contributions
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jjjardev/jjjardev/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jjjardev/jjjardev/output/github-snake.svg" />
+    <img alt="Animated snake eating the GitHub contribution grid for jjjardev" src="https://raw.githubusercontent.com/jjjardev/jjjardev/output/github-snake.svg" />
+  </picture>
+</p>
+
+<details>
+<summary>Journey (condensed)</summary>
+
+- **2025:** Deployed a production Linux server for CPSU Hinigaran. Five or more teaching staff update content by remote FTP without visiting the server room.
+- **May 2026:** HiliSenti v1 released with DOI 10.57967/hf/8737 (40+ downloads and 14,600+ Reddit views in 48 hours). Graduated BSIT at CPSU Hinigaran the same month.
+- **July 2026:** Ran the HiliSenti pipeline on Tagalog in six days on free Colab, with roughly 10k adversarial rows. The higher v4 checkpoint was pruned unpublished, so v6 shipped.
+- **August 2026:** FiliSenti shipped in Flutter. The blocker was porting SentencePiece to pure-Dart Viterbi; the model is sideloaded, not bundled.
+- **September 2026:** HoardCore opened up: a local SQLite vault agents cite from, with [V#N] claims a CLI audit checks against the cited source.
+- **December 2026:** Monofile reached v1.5.0 signed sideloads under TAM, verified on a TECNO KL6 (Android 14). Play release waits on name clearance, closed testing, and Pro billing.
+- **Next:** the HiliSenti paper is in preparation. Monofile's Play launch gates are next.
+
+</details>
+
+## Connect
+
+[Email](mailto:jj.jarder.dev@gmail.com) &middot; [GitHub](https://github.com/jjjardev): code and releases &middot; [Hugging Face](https://huggingface.co/jjjardev): models and datasets &middot; [LinkedIn](https://linkedin.com/in/jessie-james-jarder-2661b83b7)
+
+<p align="center"><code>$ echo "built by hand"</code></p>
