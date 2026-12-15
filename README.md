@@ -63,7 +63,7 @@ An Android app that runs single-file apps written by any AI (.html, .py, or one 
 **Decision:** I kept downloaded native/dex code out. The runtime is bundled and hash-verified, so a shared file stays a file until you approve it. Example apps live in a separate [depository](https://github.com/jjjardev/monofile-apps). Nothing is bundled in the APK.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jjjardev/Monofile/main/docs/screenshots/library.png" alt="Monofile library screen with installed single-file apps, captured on a real device" width="320" />
+  <img src="https://raw.githubusercontent.com/jjjardev/github_page_portfolio/main/monofile-library.webp" alt="Monofile library screen with installed single-file apps, captured on a real device" width="320" />
 </p>
 
 Signed sideloads v1.0.0 to v1.5.0, verified on a TECNO KL6 (Android 14). Not on Play yet: name clearance, closed testing, and one-time Pro billing are still pending.
