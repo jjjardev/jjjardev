@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&color=8b5cf6&center=true&vCenter=true&width=700&pause=1200&lines=Filipino+NLP+datasets+and+models;On-device+inference+after+setup;Agent+research+memory" alt="Typing animation: Filipino NLP datasets and models, on-device inference after setup, agent research memory" />
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&color=8b5cf6&center=true&vCenter=true&width=700&pause=1200&lines=Filipino+NLP+datasets+and+models;On-device+inference+after+setup;Spec-driven+releases+with+TAM;HoardCore+agent+research+memory;Single-file+apps+with+CubbiFile" alt="Typing animation: Filipino NLP datasets and models, on-device inference after setup, spec-driven releases with TAM, HoardCore agent research memory, single-file apps with CubbiFile" />
 </p>
 
 <h1 align="center">Jessie James T. Jarder</h1>
@@ -8,6 +8,8 @@
 ## About Me
 
 I build Filipino sentiment datasets and models that run on a phone after the model file is placed. I curated HiliSenti and TagaSenti, fine-tuned XLM-RoBERTa-large, quantized it to INT8 ONNX, and shipped it in Flutter.
+
+I also build agent tooling and the process around shipping: **The Artifact Method (TAM)**, a spec-to-release pipeline with frozen contracts, gates, and device-tested evidence; **HoardCore**, a local SQLite research memory for agents with hybrid retrieval and machine-audited citations; and **CubbiFile**, an Android runner for offline single-file HTML/Python apps (successor to Monofile).
 
 BSIT, Central Philippines State University, Hinigaran &middot; Best in Programmer (1 of 3 among 140 BSIT graduates) &middot; Best in On-the-Job Training (sole recipient), Negros Occidental, Philippines.
 
