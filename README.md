@@ -52,23 +52,24 @@ The same recipe on Tagalog and Taglish: 35,686 rows at v6, including roughly 10k
 >
 > Downstream: [Review Pulso](https://github.com/jjjardev/pulso_n8n) runs the TagaSenti INT8 model in a self-hosted n8n pipeline: Filipino review CSV in, one-page A4 PDF out, no API keys.
 
-### Monofile: single-file apps on Android
+### CubbiFile: single-file apps on Android
 
-An Android app that runs single-file apps written by any AI (.html, .py, or one hybrid file), completely offline, each with its own private SQLite database. Share or paste a file in, approve what it asks for, and it runs. No account, no telemetry, no servers. Built under [the method below](#the-artifact-method-tam).
+An Android app that runs single-file apps written by any AI (.html, .py, or one hybrid file), completely offline, each with its own private SQLite database. Share or paste a file in, approve what it asks for, and it runs. No account, no telemetry, no servers. The successor to Monofile (archived), built under [the method below](#the-artifact-method-tam).
 
-- HTML runs in its own WebView sandbox. Python runs in Pyodide 314.0.8, standard library only, no sockets.
+- HTML runs in its own WebView sandbox. Python runs in Pyodide 314.0.8, standard library only, no sockets; hybrid files run both.
 - A file reaches its private database only through a token-checked bridge, parameterized SQL only. Network hosts are declared in its manifest and approved by you before it runs.
-- Upgrades snapshot the database, dry-run migrations on a copy, then apply, with one-tap rollback.
+- Upgrades snapshot the database, dry-run migrations on a copy, check integrity plus a schema diff, then apply, with one-tap rollback and version history.
+- Exported Monofile app files import with manifest, schema, hosts and embedded saved data; old Monofile libraries, keys and backups do not migrate.
 
-**Decision:** I kept downloaded native/dex code out. The runtime is bundled and hash-verified, so a shared file stays a file until you approve it. Example apps live in a separate [depository](https://github.com/jjjardev/monofile-apps). Nothing is bundled in the APK.
+**Decision:** I kept downloaded native/dex code out. The runtime is bundled and hash-verified, so a shared file stays a file until you approve it. I kept the same logo/icon/splash as Monofile across the identity change and used a new app id so CubbiFile installs beside the archived app. Example apps live in a separate [depository](https://github.com/jjjardev/cubbifile-apps). Nothing is bundled in the APK.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jjjardev/github_page_portfolio/main/monofile-library.webp" alt="Monofile library screen with installed single-file apps, captured on a real device" width="320" />
+  <img src="https://raw.githubusercontent.com/jjjardev/github_page_portfolio/main/cubbifile-library.webp" alt="CubbiFile library screen with installed single-file apps, captured on a real device" width="320" />
 </p>
 
-Signed sideloads v1.0.0 to v1.5.0, verified on a TECNO KL6 (Android 14). Not on Play yet: name clearance, closed testing, and one-time Pro billing are still pending.
+Public GitHub release v1.0.0 (signed universal + arm64 APK and AAB), verified on a TECNO KL6 (Android 14), with 12 apps transferred from Monofile with saved data. The Monofile repository is archived with a notice. Not on Play yet: name clearance, closed testing, and one-time Pro billing are still pending.
 
-[GitHub repository](https://github.com/jjjardev/Monofile) &middot; [Download APK](https://github.com/jjjardev/Monofile/releases)
+[GitHub repository](https://github.com/jjjardev/CubbiFile) &middot; [Download APK](https://github.com/jjjardev/CubbiFile/releases)
 Android API 26+ &middot; Flutter and Pyodide &middot; Apache-2.0
 
 <p align="center"><img src="https://raw.githubusercontent.com/jjjardev/the-artifact-method/main/assets/logo-reversed.svg" alt="The Artifact Method logo" width="160"></p>
@@ -80,11 +81,11 @@ You answer forced-choice questions and freeze a spec. An agent builds between ga
 - Stage 0/1 is built in: forced-choice rounds with a visible completeness meter, ending in a frozen spec/spec.md, decisions.md, and open-questions.md. No build starts from a draft. (This absorbed the earlier artifact-spec skill, archived 2026-12-06.)
 - Gates check receipts, not opinions: analyzer and tests, correctness then design audits, a pre-push sweep, and real-device runs. The first artifact never ships.
 - Run only the tier you need. Tier 1 is the frozen spec in one sitting; Tier 4 is shipped, device-verified evidence.
-- Proof, scoped honestly: Monofile was taken from frozen spec to signed v1.0.0 under TAM. Same author. It is a separate-project case study, with no independent metered study yet.
+- Proof, scoped honestly: Monofile was taken from frozen spec to signed v1.0.0 under TAM, then rebranded and shipped as CubbiFile 1.0.0 (public GitHub release, signed APK/AAB, Monofile archived). Same author. Separate-project case study, with no independent metered study yet.
 
 **Decision:** I moved the decisions before the code and the verification to checkpoints with receipts, because silent assumptions are the expensive failures: twenty questions at hour zero beat a confident wrong guess executed at hour six.
 
-[GitHub repository](https://github.com/jjjardev/the-artifact-method) &middot; [Monofile case study](https://github.com/jjjardev/the-artifact-method/blob/main/docs/case-study-monofile.md) &middot; [skills.sh listing](https://www.skills.sh/jjjardev/the-artifact-method)
+[GitHub repository](https://github.com/jjjardev/the-artifact-method) &middot; [CubbiFile case study](https://github.com/jjjardev/the-artifact-method/blob/main/docs/case-study-cubbifile.md) &middot; [Monofile case study](https://github.com/jjjardev/the-artifact-method/blob/main/docs/case-study-monofile.md) &middot; [skills.sh listing](https://www.skills.sh/jjjardev/the-artifact-method)
 Android driver-tested &middot; web driver-level &middot; iOS untested &middot; MIT skill
 
 ### HoardCore: research memory for agents
@@ -122,8 +123,8 @@ In 2025 I deployed a production Ubuntu Server for Central Philippines State Univ
 ## Skills
 
 - **Filipino NLP:** datasets and benchmark above. INT8 ONNX shipped in the FiliSenti app; models trained on free Colab (Tesla T4).
-- **On-device Android:** Flutter apps with on-device ONNX inference and a pure-Dart tokenizer. Monofile adds Pyodide workers, per-app WebView sandboxes, and snapshot rollback.
-- **Spec and agents:** HoardCore with FTS5 and dense ONNX (RRF k=60) and [V#N] audit. TAM: frozen spec to signed Monofile v1.0.0, author-run case study.
+- **On-device Android:** Flutter apps with on-device ONNX inference and a pure-Dart tokenizer. CubbiFile adds Pyodide workers, per-app WebView sandboxes, and snapshot rollback.
+- **Spec and agents:** HoardCore with FTS5 and dense ONNX (RRF k=60) and [V#N] audit. TAM: frozen spec to signed CubbiFile v1.0.0 (after Monofile), author-run case study.
 - **Production Linux:** the CPSU server above: Ubuntu, LAMP, internal DNS, LXQt, with five or more staff on remote FTP.
 
 ## Contributions
@@ -144,8 +145,8 @@ In 2025 I deployed a production Ubuntu Server for Central Philippines State Univ
 - **July 2026:** Ran the HiliSenti pipeline on Tagalog in six days on free Colab, with roughly 10k adversarial rows. The higher v4 checkpoint was pruned unpublished, so v6 shipped.
 - **August 2026:** FiliSenti shipped in Flutter. The blocker was porting SentencePiece to pure-Dart Viterbi; the model is sideloaded, not bundled.
 - **September 2026:** HoardCore opened up: a local SQLite vault agents cite from, with [V#N] claims a CLI audit checks against the cited source.
-- **December 2026:** Monofile reached v1.5.0 signed sideloads under TAM, verified on a TECNO KL6 (Android 14). Play release waits on name clearance, closed testing, and Pro billing.
-- **Next:** the HiliSenti paper is in preparation. Monofile's Play launch gates are next.
+- **December 2026:** Monofile reached v1.5.0 signed sideloads under TAM, verified on a TECNO KL6 (Android 14). It was then rebranded as CubbiFile 1.0.0 in a new repository (same logo, new app id `com.jjjardev.cubbifile`), released publicly on GitHub with signed APK/AAB, and verified on device with 12 transferred apps; the Monofile repository is archived with a notice.
+- **Next:** the HiliSenti paper is in preparation. CubbiFile's Play launch gates are next: name clearance, closed testing, and Pro billing.
 
 </details>
 
