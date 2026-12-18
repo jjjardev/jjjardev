@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">Jessie James T. Jarder</h1>
-<p align="center">ML Builder &middot; Filipino NLP &middot; on-device AI &middot; agent tooling</p>
+<p align="center">ML Builder &middot; Filipino NLP &middot; on-device AI &middot; CubbiFile &middot; TAM &middot; HoardCore</p>
 
 ## About Me
 
